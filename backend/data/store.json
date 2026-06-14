@@ -27,95 +27,92 @@
   ],
   "performances": [
     {
-      "id": "per-demo-001",
+      "id": "per-23314db7-fe16-419a-b2cc-33315edb1b77",
       "venueId": "ven-blackbox",
-      "title": "周末即兴喜剧夜",
-      "category": "戏剧",
-      "organizer": "梧桐即兴社",
-      "contactName": "林安",
-      "contactPhone": "13800001001",
-      "startAt": "2026-06-20T19:30",
-      "endAt": "2026-06-20T21:20",
+      "title": "爵士三重奏",
+      "category": "音乐",
+      "organizer": "河岸音乐社",
+      "contactName": "张三",
+      "contactPhone": "13800138000",
+      "startAt": "2026-07-01T10:00:00",
+      "endAt": "2026-07-01T12:00:00",
       "status": "selling",
       "settlementStatus": "open",
-      "notes": "需要 2 支手持麦和基础灯光。",
-      "createdAt": "2026-06-12T09:00:00.000Z",
-      "updatedAt": "2026-06-12T09:00:00.000Z",
+      "notes": "",
+      "createdAt": "2026-06-14T08:48:32.049Z",
+      "updatedAt": "2026-06-14T08:48:32.049Z",
       "ticketTypes": [
         {
-          "id": "tic-demo-001-a",
-          "name": "早鸟票",
-          "price": 88,
-          "total": 40,
-          "sold": 18,
-          "checkedIn": 4
-        },
-        {
-          "id": "tic-demo-001-b",
+          "id": "tic-8cea7d2e-a5ac-4808-9236-50657dcec41b",
           "name": "普通票",
-          "price": 128,
-          "total": 80,
-          "sold": 12,
+          "price": 100,
+          "total": 50,
+          "sold": 0,
           "checkedIn": 0
         }
       ]
     },
     {
-      "id": "per-demo-002",
-      "venueId": "ven-gallery",
-      "title": "城市速写小展",
-      "category": "展览",
-      "organizer": "南桥画室",
-      "contactName": "陈可",
-      "contactPhone": "13800001002",
-      "startAt": "2026-06-22T10:00",
-      "endAt": "2026-06-22T18:00",
-      "status": "planned",
+      "id": "per-eb5a88dd-e153-47fc-b95f-0c0be722ddf3",
+      "venueId": "ven-blackbox",
+      "title": "首尾相接的演出",
+      "category": "音乐",
+      "organizer": "另一个社",
+      "contactName": "王五",
+      "contactPhone": "13700137000",
+      "startAt": "2026-07-01T12:00:00",
+      "endAt": "2026-07-01T14:00:00",
+      "status": "selling",
       "settlementStatus": "open",
-      "notes": "按展览日场排期，暂不售票。",
-      "createdAt": "2026-06-12T10:00:00.000Z",
-      "updatedAt": "2026-06-12T10:00:00.000Z",
+      "notes": "",
+      "createdAt": "2026-06-14T08:48:32.061Z",
+      "updatedAt": "2026-06-14T08:48:32.061Z",
       "ticketTypes": [
         {
-          "id": "tic-demo-002-a",
-          "name": "单日票",
-          "price": 38,
+          "id": "tic-7c39cec3-4ea2-4dde-a23a-484eb054c88b",
+          "name": "普通票",
+          "price": 80,
+          "total": 40,
+          "sold": 0,
+          "checkedIn": 0
+        }
+      ]
+    },
+    {
+      "id": "per-8b93fbbe-15f6-4613-b506-f545d165b7b0",
+      "venueId": "ven-blackbox",
+      "title": "边界测试演出",
+      "category": "音乐",
+      "organizer": "测试主办方",
+      "contactName": "测试员",
+      "contactPhone": "13800000000",
+      "startAt": "2026-07-01T14:00",
+      "endAt": "2026-07-01T16:00",
+      "status": "selling",
+      "settlementStatus": "open",
+      "notes": "",
+      "createdAt": "2026-06-14T08:57:33.853Z",
+      "updatedAt": "2026-06-14T08:57:33.853Z",
+      "ticketTypes": [
+        {
+          "id": "tic-fc11904d-c42f-4f5f-8ac0-b0234e5499b8",
+          "name": "普通票",
+          "price": 128,
           "total": 80,
+          "sold": 0,
+          "checkedIn": 0
+        },
+        {
+          "id": "tic-f2295b94-f469-4486-9533-1ba2618c9a25",
+          "name": "学生票",
+          "price": 88,
+          "total": 20,
           "sold": 0,
           "checkedIn": 0
         }
       ]
     }
   ],
-  "orders": [
-    {
-      "id": "ord-demo-001",
-      "performanceId": "per-demo-001",
-      "ticketTypeId": "tic-demo-001-a",
-      "buyerName": "赵晨",
-      "buyerPhone": "13900002001",
-      "channel": "现场",
-      "quantity": 4,
-      "checkedIn": 4,
-      "amount": 352,
-      "status": "paid",
-      "checkCode": "SP-2401",
-      "createdAt": "2026-06-12T11:30:00.000Z"
-    },
-    {
-      "id": "ord-demo-002",
-      "performanceId": "per-demo-001",
-      "ticketTypeId": "tic-demo-001-b",
-      "buyerName": "何雨",
-      "buyerPhone": "13900002002",
-      "channel": "小程序",
-      "quantity": 2,
-      "checkedIn": 0,
-      "amount": 256,
-      "status": "paid",
-      "checkCode": "SP-2402",
-      "createdAt": "2026-06-12T12:10:00.000Z"
-    }
-  ],
+  "orders": [],
   "settlements": []
 }

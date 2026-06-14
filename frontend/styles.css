@@ -243,6 +243,57 @@ textarea:focus {
   font-size: 13px;
 }
 
+.form-message.success {
+  color: var(--ok);
+}
+
+.conflict-error {
+  border: 1px solid #f0c9c3;
+  border-radius: 8px;
+  padding: 12px 14px;
+  background: #fdf3f1;
+  color: var(--text);
+}
+
+.conflict-header strong {
+  display: block;
+  color: var(--accent);
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.conflict-header p {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 10px;
+}
+
+.conflict-list {
+  display: grid;
+  gap: 8px;
+}
+
+.conflict-item {
+  background: #fff;
+  border: 1px solid #f0c9c3;
+  border-radius: 6px;
+  padding: 8px 10px;
+}
+
+.conflict-title {
+  font-weight: 600;
+  font-size: 13px;
+  margin-bottom: 4px;
+  color: var(--text);
+}
+
+.conflict-time {
+  display: flex;
+  gap: 16px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
 .performance-list,
 .order-list {
   display: grid;

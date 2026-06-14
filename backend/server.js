@@ -52,8 +52,12 @@ function sendJson(res, statusCode, payload) {
   res.end(body);
 }
 
-function sendError(res, statusCode, message) {
-  sendJson(res, statusCode, { error: message });
+function sendError(res, statusCode, message, details) {
+  const payload = { error: message };
+  if (details) {
+    payload.details = details;
+  }
+  sendJson(res, statusCode, payload);
 }
 
 function readBody(req) {
@@ -93,7 +97,11 @@ function asNumber(value, fallback = 0) {
 }
 
 function overlaps(leftStart, leftEnd, rightStart, rightEnd) {
-  return new Date(leftStart) < new Date(rightEnd) && new Date(rightStart) < new Date(leftEnd);
+  const ls = new Date(leftStart).getTime();
+  const le = new Date(leftEnd).getTime();
+  const rs = new Date(rightStart).getTime();
+  const re = new Date(rightEnd).getTime();
+  return ls < re && rs < le;
 }
 
 function getVenue(store, venueId) {
@@ -109,13 +117,19 @@ function assertValidWindow(startAt, endAt) {
   }
 }
 
-function findScheduleConflict(store, venueId, startAt, endAt, excludeId) {
-  return store.performances.find(item => {
+function findAllScheduleConflicts(store, venueId, startAt, endAt, excludeId) {
+  return store.performances.filter(item => {
     if (item.id === excludeId || item.venueId !== venueId || item.status === 'cancelled') {
       return false;
     }
     return overlaps(startAt, endAt, item.startAt, item.endAt);
-  });
+  }).map(item => ({
+    id: item.id,
+    title: item.title,
+    startAt: item.startAt,
+    endAt: item.endAt,
+    status: item.status
+  }));
 }
 
 function buildPerformanceView(store, performance) {
@@ -208,9 +222,12 @@ function createPerformance(store, payload) {
     throw new Error('场地不存在');
   }
 
-  const conflict = findScheduleConflict(store, venue.id, payload.startAt, payload.endAt);
-  if (conflict) {
-    throw new Error(`档期冲突：${conflict.title}`);
+  const conflicts = findAllScheduleConflicts(store, venue.id, payload.startAt, payload.endAt);
+  if (conflicts.length) {
+    const error = new Error('场地时间段冲突');
+    error.code = 'SCHEDULE_CONFLICT';
+    error.conflicts = conflicts;
+    throw error;
   }
 
   const now = new Date().toISOString();
@@ -442,7 +459,14 @@ async function handleApi(req, res) {
 
     sendError(res, 404, '接口不存在');
   } catch (error) {
-    sendError(res, 400, error.message);
+    if (error.code === 'SCHEDULE_CONFLICT') {
+      sendError(res, 409, error.message, {
+        code: error.code,
+        conflicts: error.conflicts
+      });
+    } else {
+      sendError(res, 400, error.message);
+    }
   }
 }
 

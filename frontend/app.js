@@ -36,7 +36,10 @@ async function request(path, options = {}) {
   });
   const data = await response.json();
   if (!response.ok) {
-    throw new Error(data.error || '请求失败');
+    const error = new Error(data.error || '请求失败');
+    error.details = data.details || null;
+    error.status = response.status;
+    throw error;
   }
   return data;
 }
@@ -184,7 +187,8 @@ function getTicketTypes(formData) {
 
 async function handlePerformanceSubmit(event) {
   event.preventDefault();
-  elements.formMessage.textContent = '';
+  elements.formMessage.innerHTML = '';
+  elements.formMessage.className = 'form-message wide';
   const formData = new FormData(elements.performanceForm);
   const payload = Object.fromEntries(formData.entries());
   payload.ticketTypes = getTicketTypes(formData);
@@ -202,10 +206,35 @@ async function handlePerformanceSubmit(event) {
     elements.performanceForm.ticketPrice[1].value = '88';
     elements.performanceForm.ticketTotal[1].value = '20';
     elements.formMessage.textContent = '已保存排期';
+    elements.formMessage.classList.add('success');
     await loadDashboard();
   } catch (error) {
-    elements.formMessage.textContent = error.message;
+    if (error.details && error.details.code === 'SCHEDULE_CONFLICT' && error.details.conflicts) {
+      renderConflictError(error.details.conflicts);
+    } else {
+      elements.formMessage.textContent = error.message;
+    }
   }
+}
+
+function renderConflictError(conflicts) {
+  elements.formMessage.className = 'form-message wide conflict-error';
+  const items = conflicts.map(c => `
+    <div class="conflict-item">
+      <div class="conflict-title">${escapeHtml(c.title)}</div>
+      <div class="conflict-time">
+        <span>开始：${formatDateTime(c.startAt)}</span>
+        <span>结束：${formatDateTime(c.endAt)}</span>
+      </div>
+    </div>
+  `).join('');
+  elements.formMessage.innerHTML = `
+    <div class="conflict-header">
+      <strong>场地时间段冲突</strong>
+      <p>以下 ${conflicts.length} 场演出与您选择的时段重叠：</p>
+    </div>
+    <div class="conflict-list">${items}</div>
+  `;
 }
 
 function findPerformance(id) {
